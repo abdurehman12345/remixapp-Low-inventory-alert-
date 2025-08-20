@@ -1,0 +1,36 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "21ec4e9fc19618a09c798d31a758ac04"
+name = "kow-inventory-app"
+handle = "kow-inventory-app"
+application_url = "https://institutions-weekends-opinions-brands.trycloudflare.com"
+embedded = true
+
+[build]
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2025-07"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/scopes_update" ]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  topics = [ "inventory_levels/update" ]
+  uri = "/webhooks/inventory/levels_update"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products,read_inventory,write_inventory"
+
+[auth]
+redirect_urls = ["https://institutions-weekends-opinions-brands.trycloudflare.com/auth/callback", "https://institutions-weekends-opinions-brands.trycloudflare.com/auth/shopify/callback", "https://institutions-weekends-opinions-brands.trycloudflare.com/api/auth/callback"]
+
+[pos]
+embedded = false
